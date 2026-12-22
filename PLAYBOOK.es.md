@@ -7,7 +7,7 @@ De una carpeta vacía a un kit que funciona.
 Un programa que lee la carpeta de trabajo de una IA y enumera lo que dificulta cambiar de modelo, sin modificar ningún archivo.
 
 ```
-pasta do projeto → leitura dos arquivos → 6 conferências → lista com arquivo e motivo → você arruma → leitura de novo
+carpeta del proyecto → lectura de los archivos → 6 verificaciones → lista con archivo y motivo → tú corriges → nueva lectura
 ```
 
 ## Antes de empezar
@@ -19,8 +19,8 @@ pasta do projeto → leitura dos arquivos → 6 conferências → lista com arqu
 
 | Archivo | Para qué sirve |
 |---|---|
-| `README.md` | presentación y comandos |
-| `PLAYBOOK.md` | este manual |
+| `README.es.md` | presentación y comandos |
+| `PLAYBOOK.es.md` | este manual |
 | `troca.py` | el programa |
 | `tests/test_troca.py` | 17 pruebas |
 

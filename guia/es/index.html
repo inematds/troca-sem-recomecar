@@ -338,7 +338,7 @@
 </ul>
 <p class="mut">Sirve para quienes ya usan Claude Code, Codex u otra IA que trabaja dentro de una carpeta.</p>
 <h2 style="margin-top:44px">Qué es la carpeta de trabajo de la IA</h2>
-<p class="sub">Es la carpeta donde la IA lee tus instrucciones y edita los archivos. Allí están el archivo de reglas (como AGENTS.md), las habilidades, que son recetas listas para una tarea, y los agentes, que son ayudantes con una función específica.</p>
+<p class="sub">Es la carpeta donde la IA lee tus instrucciones y edita los archivos. Allí están el archivo de reglas (como AGENTS.md), las habilidades (skills), que son recetas listas para una tarea, y los agentes, que son ayudantes con una función específica.</p>
 <p class="analogia"><b>Como en el día a día:</b> imagina la cocina de un restaurante. Con las recetas en la pared y los recipientes etiquetados, un cocinero nuevo puede empezar ese mismo día. Si todo está en la cabeza del cocinero anterior, te toca empezar de cero.</p>
 </div></div></section>
 
@@ -349,7 +349,7 @@
 <article class="pub"><img alt="Hombre en su oficina en casa con monitores detrás" class="quem-img" height="507" loading="lazy" src="../assets/quem-agentes.jpg" width="760"/>
 <h3>Usas agentes todos los días</h3>
 <p>Con cada modelo nuevo pierdes tiempo ajustando las instrucciones. Quieres cambiar de modelo sin tener que ajustarlas otra vez.</p>
-<p class="usa">Usa: las 3 reglas fijas</p></article>
+<p class="usa">Usa: los 3 obstáculos</p></article>
 <article class="pub"><img alt="Mujer con lentes en su escritorio" class="quem-img" height="507" loading="lazy" src="../assets/quem-skills.jpg" width="760"/>
 <h3>Acumulaste demasiadas skills</h3>
 <p>Las instalaste, las copiaste y te olvidaste de ellas. Ahora no sabes qué copia usa la IA.</p>
@@ -357,12 +357,12 @@
 <article class="pub"><img alt="Hombre con lentes en una sala de reuniones" class="quem-img" height="507" loading="lazy" src="../assets/quem-equipe.jpg" width="760"/>
 <h3>Tu equipo usa distintas IA</h3>
 <p>Una persona usa Claude, otra usa Codex y las reglas ya no coinciden.</p>
-<p class="usa">Usa: las reglas fijas</p></article>
+<p class="usa">Usa: las reglas duplicadas</p></article>
 </div>
 </div></section>
 
 <section id="passos"><div class="wrap">
-<figure class="largo topo-sec"><img alt="Seis tarjetas: reglas en un solo lugar, modelo en un solo lugar, habilidades sin duplicados, menos agentes, solo lectura y lista lista para revisar" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<figure class="largo topo-sec"><img alt="Seis tarjetas: reglas en un solo lugar, modelo en un solo lugar, habilidades sin duplicados, menos agentes, solo lectura y lista preparada para revisar" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
 <hr class="risco"/>
 <p class="kicker">Cómo funciona</p>
 <h2>Del desorden a la lista en 3 pasos</h2>
@@ -388,14 +388,14 @@
 </div></section>
 
 <section id="jeitos"><div class="wrap">
-<p class="kicker">Las 3 dependencias</p>
+<p class="kicker">Los 3 obstáculos</p>
 <h2>Qué ata tu carpeta a una sola IA</h2>
 <p class="sub">Qué busca el programa en cada caso y cómo resolverlo.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan" data-cena="4"><div class="ctl"><span>De tres copias a una</span><button data-btn="" type="button">Pausar</button></div><div class="td"><div data-at="1">CLAUDE.md<br>regla</div><div data-at="2">GEMINI.md<br>regla</div><div data-at="3">AGENTS.md<br>regla</div><div class="c" data-at="4">AGENTS.md: la regla, una sola vez</div></div></div>
 <div class="jl-txt">
-<p class="num">Dependencia 1</p>
+<p class="num">Obstáculo 1</p>
 <h3>Reglas duplicadas</h3>
 <p class="bom">La misma regla aparece en dos o tres archivos.</p>
 <p>Cada herramienta tiene su archivo de instrucciones. Si copias la regla en todos, es fácil que un día la cambies solo en uno. El kit muestra las frases repetidas y avisa si falta AGENTS.md, un archivo que leen varias herramientas.</p>
@@ -406,7 +406,7 @@
 <article class="jeito-l">
 <div class="scan" data-cena="4"><div class="ctl"><span>Dónde aparece el nombre</span><button data-btn="" type="button">Pausar</button></div><div class="tf"><div data-at="1">enviar.py:12 → modelo</div><div data-at="2">resumo.sh:4 → modelo</div><div data-at="3">painel.js:88 → modelo</div><div class="g" data-at="4">config.yaml → modelo, una sola vez</div></div></div>
 <div class="jl-txt">
-<p class="num">Dependencia 2</p>
+<p class="num">Obstáculo 2</p>
 <h3>Nombre del modelo en varios archivos</h3>
 <p class="bom">El nombre del modelo aparece en varios programas.</p>
 <p>Cuando el modelo deja de estar disponible, tienes que buscar su nombre archivo por archivo. El kit te muestra los archivos y las líneas. Lo ideal es que el nombre aparezca en un solo archivo.</p>
@@ -417,7 +417,7 @@
 <article class="jeito-l">
 <div class="scan" data-cena="7"><div class="ctl"><span>Seis agentes en la carpeta</span><button data-btn="" type="button">Pausar</button></div><div class="ta"><span data-at="1">1</span><span data-at="2">2</span><span data-at="3">3</span><span data-at="4">4</span><span data-at="5">5</span><span data-at="6">6</span><p data-at="7">Más de 5: conviene revisar</p></div></div>
 <div class="jl-txt">
-<p class="num">Dependencia 3</p>
+<p class="num">Obstáculo 3</p>
 <h3>Duplicados y excesos</h3>
 <p class="bom">Habilidades repetidas y agentes que hacen lo mismo.</p>
 <p>Dos habilidades con el mismo nombre pueden confundirte y confundir a la IA. Cada IA puede tener su propia copia. El kit solo avisa si los textos son distintos. Si hay más de cinco agentes, sugiere revisarlos. Cinco es una cifra de referencia.</p>
@@ -497,7 +497,7 @@
 <h3>El kit no promete</h3>
 <ul class="lista">
 <li><div><strong>Corregir problemas por su cuenta.</strong><span>El programa te indica qué encontró. Puedes hacer los cambios con ayuda de tu IA.</span></div></li>
-<li><div><strong>Detectar todas las restricciones.</strong><span>El programa compara líneas idénticas de 20 letras o más. Si la misma regla está escrita con otras palabras, se le pasa. Las habilidades guardadas fuera de la carpeta del proyecto también quedan fuera.</span></div></li>
+<li><div><strong>Detectar todos los obstáculos.</strong><span>El programa compara líneas idénticas de 20 letras o más. Si la misma regla está escrita con otras palabras, se le pasa. Las habilidades guardadas fuera de la carpeta del proyecto también quedan fuera.</span></div></li>
 <li><div><strong>Decirte cuál IA es mejor.</strong><span>Para saberlo, prueba tus tareas con las dos.</span></div></li>
 </ul>
 </div>

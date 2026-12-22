@@ -7,7 +7,7 @@ From an empty folder to a working kit.
 A program that reads an AI tool’s working folder and lists what makes it harder to switch models, without changing any files.
 
 ```
-pasta do projeto → leitura dos arquivos → 6 conferências → lista com arquivo e motivo → você arruma → leitura de novo
+project folder → file scan → 6 checks → list with file and reason → you fix it → scan again
 ```
 
 ## Before you start
@@ -19,8 +19,8 @@ pasta do projeto → leitura dos arquivos → 6 conferências → lista com arqu
 
 | File | What it’s for |
 |---|---|
-| `README.md` | Overview and commands |
-| `PLAYBOOK.md` | This guide |
+| `README.en.md` | Overview and commands |
+| `PLAYBOOK.en.md` | This guide |
 | `troca.py` | The program |
 | `tests/test_troca.py` | 17 tests |
 
