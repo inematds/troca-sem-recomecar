@@ -13,9 +13,11 @@ IGNORA = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "build
 INSTRUCOES = {"AGENTS.md", "CLAUDE.md", "GEMINI.md"}
 TEXTO = {".md", ".py", ".js", ".mjs", ".ts", ".sh", ".json", ".yaml", ".yml", ".toml"}
 MODELO = re.compile(r"(?<![\w-])(?:claude-(?:opus|sonnet|haiku|fable)-\d[\w.\-]*|gpt-\d[\w.\-]*|gemini-\d[\w.\-]*)")
-CODIGO = {".py", ".js", ".mjs", ".ts", ".sh", ".yaml", ".yml", ".toml"}  # texto e exemplo citam modelo sem depender dele
+CODIGO = {".py", ".js", ".mjs", ".ts", ".sh", ".yaml", ".yml", ".toml", ".json"}  # texto e exemplo citam modelo sem depender dele
 MAX_BYTES = 1_000_000
 MAX_LINHAS = 200
+MIN_LETRAS = 20  # linha menor que isso é título ou palavra solta
+FERRAMENTAS = {".claude", ".agents", ".codex", ".gemini"}
 MAX_AGENTES = 5
 
 
@@ -24,8 +26,12 @@ def arquivos(raiz):
         pastas[:] = sorted(p for p in pastas if p not in IGNORA)
         for n in sorted(nomes):
             p = Path(base) / n
-            if p.suffix.lower() in TEXTO and not p.is_symlink() and p.stat().st_size <= MAX_BYTES:
+            if (p.suffix.lower() in TEXTO or e_env(p)) and not p.is_symlink() and p.stat().st_size <= MAX_BYTES:
                 yield p
+
+
+def e_env(p):
+    return p.name == ".env" or p.name.startswith(".env.")
 
 
 def ler(p):
@@ -48,16 +54,16 @@ def examinar(raiz):
             instr.append(p)
             for l in t.splitlines():
                 l = " ".join(l.split())
-                if len(l) >= 40:
+                if len(l) >= MIN_LETRAS and not l.startswith(("#", "```", "|--")):
                     linhas_em[l].add(rel(p))
             n = len(t.splitlines())
             if n > MAX_LINHAS:
                 achados.append(("instrucao-longa", rel(p), f"{n} linhas de instrução; acima de {MAX_LINHAS} fica difícil manter"))
         if p.name == "SKILL.md":
-            skills[nome_skill(p, t)].append(rel(p))
+            skills[nome_skill(p, t)].append((rel(p), next((x for x in p.parts if x in FERRAMENTAS), ""), t))
         if p.parent.name == "agents" and p.suffix == ".md" and p.name not in INSTRUCOES:
             agentes.append(rel(p))
-        if p.suffix.lower() in CODIGO or p.name in INSTRUCOES:
+        if p.suffix.lower() in CODIGO or e_env(p) or p.name in INSTRUCOES:
             vistos = [(i, m) for i, l in enumerate(t.splitlines(), 1) for m in MODELO.findall(l)]
             if vistos:
                 modelos.append((rel(p), sorted({i for i, _ in vistos}), sorted({m for _, m in vistos})))
@@ -67,13 +73,19 @@ def examinar(raiz):
         if len(onde) > 1:
             achados.append(("regra-repetida", ", ".join(sorted(onde)), f"a mesma regra em {len(onde)} arquivos: “{l[:70]}”"))
     for n, onde in sorted(skills.items()):
-        if len(onde) > 1:
-            achados.append(("skill-repetida", ", ".join(onde), f"{len(onde)} skills com o nome “{n}”"))
+        if len(onde) < 2:
+            continue
+        nomes, casas, textos = zip(*onde)
+        if len(set(casas)) == len(casas):  # uma cópia por ferramenta: só é problema se divergirem
+            if len(set(textos)) > 1:
+                achados.append(("skill-diferente", ", ".join(nomes), f"a skill “{n}” está em {len(onde)} ferramentas, com textos diferentes"))
+        else:
+            achados.append(("skill-repetida", ", ".join(nomes), f"{len(onde)} skills com o nome “{n}”"))
     if len(agentes) > MAX_AGENTES:
         achados.append(("agentes-demais", ".", f"{len(agentes)} agentes; veja quais fazem o mesmo trabalho"))
     if len(modelos) > 1:  # um arquivo só já é o lugar único que se quer
         for arq, ls, ms in modelos:
-            achados.append(("modelo-fixo", f"{arq}:{ls[0]}", f"{', '.join(ms)} ({len(ls)} {'linha' if len(ls) == 1 else 'linhas'})"))
+            achados.append(("modelo-fixo", f"{arq}:{ls[0]}", f"{', '.join(ms)} ({'linha' if len(ls) == 1 else 'linhas'} {', '.join(map(str, ls[:8]))}{'…' if len(ls) > 8 else ''})"))
     return {"pasta": raiz.name, "instrucoes": len(instr), "skills": sum(map(len, skills.values())),
             "agentes": len(agentes), "achados": [dict(tipo=a, onde=b, motivo=c) for a, b, c in achados]}
 
@@ -83,6 +95,7 @@ ACOES = {
     "regra-repetida": "Deixe a regra só no AGENTS.md e, nos outros, aponte para ele.",
     "modelo-fixo": "Leve o nome do modelo para um arquivo de configuração só.",
     "skill-repetida": "Compare as cópias e fique com uma.",
+    "skill-diferente": "Cada IA tem a sua cópia, mas elas não batem. Decida qual texto vale e iguale as duas.",
     "agentes-demais": "Junte os agentes que fazem o mesmo trabalho.",
     "instrucao-longa": "Separe o que é regra do que é documentação.",
 }

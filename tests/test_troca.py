@@ -27,11 +27,23 @@ class T(unittest.TestCase):
     def test_modelo_num_lugar_so_esta_certo(self):
         self.poe("AGENTS.md", REGRA); self.poe("config.toml", "m='gpt-9'\nn='gpt-8'"); self.assertEqual(self.tipos(), set())
     def test_texto_que_cita_modelo_nao_conta(self):
-        self.poe("AGENTS.md", REGRA); self.poe("a.md", "gpt-9"); self.poe("b.json", '"gpt-9"'); self.assertEqual(self.tipos(), set())
+        self.poe("AGENTS.md", REGRA); self.poe("a.md", "gpt-9"); self.poe("b.md", "gpt-9"); self.assertEqual(self.tipos(), set())
     def test_skill_repetida(self):
         self.poe("AGENTS.md", REGRA)
         for x in "ab": self.poe(f"skills/{x}/SKILL.md", "---\nname: capa\n---\n")
         self.assertEqual(self.tipos(), {"skill-repetida"})
+    def test_modelo_em_json_e_env(self):
+        self.poe("AGENTS.md", REGRA); self.poe("c.json", '{"m": "gpt-9"}'); self.poe(".env", "CHAVE=segredo123\nMODELO=gpt-9")
+        r = troca.examinar(self.r); self.assertEqual({a["onde"] for a in r["achados"]}, {".env:2", "c.json:1"})
+        self.assertNotIn("segredo123", troca.plano(r))
+    def test_regra_curta_repetida(self):
+        for n in ("AGENTS.md", "CLAUDE.md"): self.poe(n, "# Regras do projeto inteiro\nNunca apague arquivo sem perguntar.\n")
+        a = troca.examinar(self.r)["achados"]; self.assertEqual([x["tipo"] for x in a], ["regra-repetida"])
+    def test_skill_igual_em_duas_ferramentas_esta_certa(self):
+        self.poe("AGENTS.md", REGRA)
+        for x in (".claude", ".agents"): self.poe(f"{x}/skills/capa/SKILL.md", "---\nname: capa\n---\n")
+        self.assertEqual(self.tipos(), set())
+        self.poe(".agents/skills/capa/SKILL.md", "---\nname: capa\n---\noutra"); self.assertEqual(self.tipos(), {"skill-diferente"})
     def test_limite_de_agentes(self):
         self.poe("AGENTS.md", REGRA)
         for i in range(5): self.poe(f".claude/agents/a{i}.md", "x")
