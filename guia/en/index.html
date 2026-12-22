@@ -388,51 +388,51 @@
 </div></section>
 
 <section id="jeitos"><div class="wrap">
-<p class="kicker">The 3 roadblocks</p>
+<p class="kicker">The 3 barriers</p>
 <h2>What ties your folder to a single AI</h2>
-<p class="sub">See what the program looks for and how to fix each issue.</p>
+<p class="sub">For each barrier, see what the program looks for and how to fix it.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan" data-cena="4"><div class="ctl"><span>Three copies become one</span><button data-btn="" type="button">Pause</button></div><div class="td"><div data-at="1">CLAUDE.md<br>rule</div><div data-at="2">GEMINI.md<br>rule</div><div data-at="3">AGENTS.md<br>rule</div><div class="c" data-at="4">AGENTS.md: one copy of the rule</div></div></div>
 <div class="jl-txt">
-<p class="num">Roadblock 1</p>
-<h3>Duplicate rules</h3>
+<p class="num">Barrier 1</p>
+<h3>Duplicated rules</h3>
 <p class="bom">The same rule appears in two or three files.</p>
-<p>Each tool has its own instructions file. If you copy a rule into every file, sooner or later you'll update just one copy. The kit flags repeated sentences and tells you if AGENTS.md is missing. Several tools can read that file.</p>
-<p class="analogia">Keep the rule in AGENTS.md. In the other files, just write “Read AGENTS.md.”</p>
+<p>Each tool has its own instructions file. If you copy a rule into all of them, you might update just one copy later. The kit flags repeated sentences and tells you if AGENTS.md is missing. Several tools read that file.</p>
+<p class="analogia">What to do: Keep the rule in AGENTS.md. In the other files, just write “Read AGENTS.md.”</p>
 <ul class="chips"><li>AGENTS.md</li><li>CLAUDE.md</li><li>GEMINI.md</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan" data-cena="4"><div class="ctl"><span>Where the model name appears</span><button data-btn="" type="button">Pause</button></div><div class="tf"><div data-at="1">enviar.py:12 → model</div><div data-at="2">resumo.sh:4 → model</div><div data-at="3">painel.js:88 → model</div><div class="g" data-at="4">config.yaml → model set once</div></div></div>
+<div class="scan" data-cena="4"><div class="ctl"><span>Where the model name appears</span><button data-btn="" type="button">Pause</button></div><div class="tf"><div data-at="1">enviar.py:12 → model</div><div data-at="2">resumo.sh:4 → model</div><div data-at="3">painel.js:88 → model</div><div class="g" data-at="4">config.yaml → model listed once</div></div></div>
 <div class="jl-txt">
-<p class="num">Roadblock 2</p>
-<h3>Model name in multiple files</h3>
-<p class="bom">Several programs specify the model by name.</p>
-<p>When a model is discontinued, you have to look for its name file by file. The kit lists the files and line numbers. Keeping the model name in one file is the goal.</p>
-<p class="analogia">Put the model name in a configuration file and have the programs read it from there.</p>
+<p class="num">Barrier 2</p>
+<h3>Scattered model names</h3>
+<p class="bom">Several programs spell out the same model name.</p>
+<p>When the model is retired, you have to hunt down its name file by file. The kit lists the files and line numbers. Keeping the name in a single file is what you want.</p>
+<p class="analogia">What to do: Put the model name in a configuration file and have the programs read it from there.</p>
 <ul class="chips"><li>file and line number</li><li>code, configuration, and instructions</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan" data-cena="7"><div class="ctl"><span>Six agents in the folder</span><button data-btn="" type="button">Pause</button></div><div class="ta"><span data-at="1">1</span><span data-at="2">2</span><span data-at="3">3</span><span data-at="4">4</span><span data-at="5">5</span><span data-at="6">6</span><p data-at="7">More than 5? Review your agents</p></div></div>
+<div class="scan" data-cena="7"><div class="ctl"><span>Six agents in the folder</span><button data-btn="" type="button">Pause</button></div><div class="ta"><span data-at="1">1</span><span data-at="2">2</span><span data-at="3">3</span><span data-at="4">4</span><span data-at="5">5</span><span data-at="6">6</span><p data-at="7">More than 5 agents? Time to review.</p></div></div>
 <div class="jl-txt">
-<p class="num">Roadblock 3</p>
-<h3>Duplicate skills and overlapping agents</h3>
-<p class="bom">Some skills share a name, and some agents do the same job.</p>
-<p>Two skills with the same name can confuse you and the AI. Each AI can have its own copy. The kit flags a skill only when its copies differ. If you have more than five agents, the kit suggests reviewing them. We picked five as a rule of thumb.</p>
-<p class="analogia">Compare the copies, choose which one to keep, and combine agents that do similar work.</p>
-<ul class="chips"><li>duplicate skill name</li><li>more than 5 agents</li></ul>
+<p class="num">Barrier 3</p>
+<h3>Redundant skills and agents</h3>
+<p class="bom">Duplicate skills and agents that do the same job.</p>
+<p>Two skills with the same name can confuse you and the AI. Each AI can have its own copy. The kit only flags copies when their text differs. With more than five agents, the kit suggests reviewing them. We use five as a rule of thumb.</p>
+<p class="analogia">What to do: Compare the copies, decide which one to keep, and combine agents that do similar work.</p>
+<ul class="chips"><li>duplicate name</li><li>more than 5 agents</li></ul>
 </div>
 </article>
 </div>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th></th><th>Duplicate rules</th><th>Model name in multiple files</th><th>Duplicate skills and overlapping agents</th></tr></thead>
+<thead><tr><th></th><th>Duplicated rules</th><th>Scattered model names</th><th>Redundant skills and agents</th></tr></thead>
 <tbody>
-<tr><th>What the kit looks for</th><td>the same sentence in 2 or more files</td><td>the same model name in 2 or more files</td><td>duplicate skills or copies that differ, more than 5 agents</td></tr>
-<tr><th>What happens when you switch</th><td>the new AI reads an outdated rule</td><td>the program stops working or uses the old model</td><td>it's unclear which version to use</td></tr>
-<tr><th>How to fix it</th><td>keep each rule in one file</td><td>use one configuration file</td><td>compare copies and combine similar agents</td></tr>
+<tr><th>What the kit looks for</th><td>the same sentence in 2 or more files</td><td>the same model name in 2 or more files</td><td>duplicate skills, skill copies that differ, or more than 5 agents</td></tr>
+<tr><th>What happens when you switch</th><td>the new AI reads an outdated rule</td><td>the program stops or uses the old model</td><td>it’s unclear which copy to use</td></tr>
+<tr><th>How to fix it</th><td>one file per rule</td><td>one configuration file</td><td>compare and combine</td></tr>
 </tbody>
 </table>
 </div>
@@ -486,19 +486,19 @@
 <h2>What you need and what the kit doesn’t promise</h2>
 <div class="duas">
 <div class="bloco">
-<h3>You need</h3>
+<h3>What you need</h3>
 <ul class="lista sim">
 <li><div><strong>A computer with Python 3.8 or later.</strong><span>Python is the language the kit was written in. It usually comes with Linux. On Mac or Windows, you may need to install it. Your AI can do that with your permission.</span></div></li>
-<li><div><strong>Claude Code or Codex for the easiest setup.</strong><span>These AI tools can run programs on your computer and ask your permission first. The kit also runs without them.</span></div></li>
-<li><div><strong>No paid tools.</strong><span>You don’t need an account or an internet connection to run the kit. Tested on Linux with Python 3 on December 22, 2026.</span></div></li>
+<li><div><strong>Claude Code or Codex for the easiest setup.</strong><span>These AI tools ask for permission before running programs on your computer. They may require a paid subscription. You can also run the program yourself using the commands in the README.</span></div></li>
+<li><div><strong>The kit is free.</strong><span>The program works offline and requires no account. It was tested on Linux with Python 3 on December 22, 2026.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
-<h3>The kit doesn’t promise to</h3>
+<h3>What the kit doesn’t promise</h3>
 <ul class="lista">
-<li><div><strong>Fix things on its own.</strong><span>It points out issues. You make the changes with help from your AI.</span></div></li>
-<li><div><strong>Find every restriction.</strong><span>It looks for exact matches between lines with 20 or more letters. It misses rules that say the same thing in different words. It also skips skills stored outside the project folder.</span></div></li>
-<li><div><strong>Tell you which AI is better.</strong><span>To find out, try your own tasks with both tools.</span></div></li>
+<li><div><strong>Fixing things automatically.</strong><span>It points out what it finds. You make the changes with help from your AI.</span></div></li>
+<li><div><strong>Finding every restriction.</strong><span>It looks for identical lines with 20 or more letters. It misses rules written in different words. It also skips skills stored outside the project folder.</span></div></li>
+<li><div><strong>Telling you which AI is better.</strong><span>Try your own tasks in both tools to see which works better for you.</span></div></li>
 </ul>
 </div>
 </div>
@@ -544,11 +544,11 @@
 <p class="kicker">Measured</p>
 <h2>Verified with tests and real project folders</h2>
 <div class="numeros">
-<div class="numero"><b>15 out of 15</b><span>automated tests passed on December 22, 2026. One checks that the kit never overwrites a file.</span></div>
-<div class="numero"><b>4 projects</b><span>from INEMA were reviewed on December 22, 2026. The kit flagged 4 to 27 items in each one. Some were records of past work that can stay as they are.</span></div>
-<div class="numero"><b>3 out of 4</b><span>of those projects were missing an AGENTS.md file in their top-level folder. Our own projects had things to fix too.</span></div>
+<div class="numero"><b>17 of 17</b><span>automated tests passed on December 22, 2026, including one that checks that the kit leaves existing files intact.</span></div>
+<div class="numero"><b>4 projects</b><span>from INEMA were scanned on December 22, 2026. The kit flagged 3 to 27 items in each project. Some were simply records of past work that could stay as they were.</span></div>
+<div class="numero"><b>3 of 4</b><span>of those projects were missing an AGENTS.md file in their main folder. Even our own projects needed some cleanup.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">The tests are in the kit’s tests folder. The four projects reviewed were explicavideos, r7ex, rtex, and yt-pubx.</p>
+<p class="sub" style="font-size:.93rem">The tests are in the kit’s tests folder. The four projects scanned were explicavideos, r7ex, rtex, and yt-pubx.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">

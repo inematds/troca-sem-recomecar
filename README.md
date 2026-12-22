@@ -37,7 +37,7 @@ cd troca-sem-recomecar
 python3 -m unittest discover -s tests
 ```
 
-Os 15 testes têm de terminar em `OK`.
+Os 17 testes têm de terminar em `OK`.
 
 ### Comandos
 
@@ -54,14 +54,14 @@ Saída 0: nada prende a pasta. Saída 1: há o que arrumar. Saída 2: erro de us
 | Arquivo | O que tem |
 |---|---|
 | `troca.py` | o programa |
-| `tests/test_troca.py` | 15 testes |
+| `tests/test_troca.py` | 17 testes |
 
 ### Como ele decide
 
 - Ignora `.git`, `node_modules`, `venv`, `dist`, `build` e arquivos acima de 1 MB.
 - Regra repetida: a mesma linha, com 20 letras ou mais, em dois arquivos de instrução. Títulos não contam.
-- Nome de modelo: em código, configuração (inclusive `.json` e `.env`) e instruções, e só quando aparece em dois arquivos ou mais. O programa procura nomes das famílias Claude, GPT e Gemini.
-- Skill com o mesmo nome: avisa se estiver repetida na mesma ferramenta. Uma cópia por ferramenta (`.claude`, `.agents`, `.codex`, `.gemini`) só gera aviso quando os textos são diferentes.
+- Nome de modelo: em código, configuração (inclusive `.json` e `.env`) e instruções, e só quando o mesmo nome aparece em dois arquivos ou mais. O programa procura nomes das famílias Claude, GPT e Gemini.
+- Skill com o mesmo nome: avisa se estiver repetida na mesma ferramenta. Cada ferramenta pode ter a sua cópia (`.claude`, `.agents`, `.codex`, `.gemini`) só gera aviso quando os textos são diferentes.
 - Agentes: avisa acima de 5. Instrução longa: avisa acima de 200 linhas. Os dois limites são réguas nossas; mude-os no começo do `troca.py`.
 
 ## O processo, do início ao fim

@@ -20,7 +20,7 @@ class T(unittest.TestCase):
     def test_regra_repetida(self):
         self.poe("AGENTS.md", REGRA); self.poe("CLAUDE.md", REGRA); self.assertEqual(self.tipos(), {"regra-repetida"})
     def test_modelo_fixo_com_linha(self):
-        self.poe("AGENTS.md", REGRA); self.poe("a.py", "x=1\nm='gpt-9.1-teste'\n"); self.poe("b.py", "m='claude-opus-9'")
+        self.poe("AGENTS.md", REGRA); self.poe("a.py", "x=1\nm='gpt-9.1-teste'\n"); self.poe("b.py", "m='gpt-9.1-teste'")
         self.assertEqual(troca.examinar(self.r)["achados"][0]["onde"], "a.py:2")
     def test_nome_de_produto_nao_e_modelo(self):
         self.poe("AGENTS.md", "Use o claude-code e o gemini-cli."); self.poe("a.py", "claude-v2.json claude-code-20261216"); self.poe("b.py", "x-gpt-9"); self.assertEqual(self.tipos(), set())
@@ -44,6 +44,13 @@ class T(unittest.TestCase):
         for x in (".claude", ".agents"): self.poe(f"{x}/skills/capa/SKILL.md", "---\nname: capa\n---\n")
         self.assertEqual(self.tipos(), set())
         self.poe(".agents/skills/capa/SKILL.md", "---\nname: capa\n---\noutra"); self.assertEqual(self.tipos(), {"skill-diferente"})
+    def test_tres_copias_em_duas_ferramentas(self):
+        self.poe("AGENTS.md", REGRA); s = "---\nname: capa\n---\n"
+        for x in (".claude/skills/a", ".claude/skills/b", ".agents/skills/a"): self.poe(f"{x}/SKILL.md", s)
+        a = troca.examinar(self.r)["achados"]; self.assertEqual([x["tipo"] for x in a], ["skill-repetida"])
+        self.assertNotIn(".agents", a[0]["onde"])
+    def test_modelos_diferentes_nao_sao_repeticao(self):
+        self.poe("AGENTS.md", REGRA); self.poe(".env", "M=gpt-9"); self.poe("c.json", '{"m": "gemini-9-pro"}'); self.assertEqual(self.tipos(), set())
     def test_limite_de_agentes(self):
         self.poe("AGENTS.md", REGRA)
         for i in range(5): self.poe(f".claude/agents/a{i}.md", "x")

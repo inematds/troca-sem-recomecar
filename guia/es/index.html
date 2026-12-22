@@ -388,51 +388,51 @@
 </div></section>
 
 <section id="jeitos"><div class="wrap">
-<p class="kicker">Las 3 ataduras</p>
+<p class="kicker">Las 3 dependencias</p>
 <h2>Qué ata tu carpeta a una sola IA</h2>
-<p class="sub">En cada caso, qué busca el programa y qué puedes hacer.</p>
+<p class="sub">Qué busca el programa en cada caso y cómo resolverlo.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan" data-cena="4"><div class="ctl"><span>De tres copias a una</span><button data-btn="" type="button">Pausar</button></div><div class="td"><div data-at="1">CLAUDE.md<br>regla</div><div data-at="2">GEMINI.md<br>regla</div><div data-at="3">AGENTS.md<br>regla</div><div class="c" data-at="4">AGENTS.md: la regla, una sola vez</div></div></div>
 <div class="jl-txt">
-<p class="num">Atadura 1</p>
+<p class="num">Dependencia 1</p>
 <h3>Reglas duplicadas</h3>
 <p class="bom">La misma regla aparece en dos o tres archivos.</p>
-<p>Cada herramienta tiene su propio archivo de instrucciones. Si copias la regla en todos, es fácil que un día la cambies en uno solo. El kit muestra las frases repetidas y avisa si falta el AGENTS.md, un archivo que varias herramientas pueden leer.</p>
-<p class="analogia">Qué hacer: deja la regla en el AGENTS.md. En los demás archivos, escribe solo «lee el AGENTS.md».</p>
+<p>Cada herramienta tiene su archivo de instrucciones. Si copias la regla en todos, es fácil que un día la cambies solo en uno. El kit muestra las frases repetidas y avisa si falta AGENTS.md, un archivo que leen varias herramientas.</p>
+<p class="analogia">Qué hacer: deja la regla en AGENTS.md. En los demás archivos, escribe solo “lee AGENTS.md”.</p>
 <ul class="chips"><li>AGENTS.md</li><li>CLAUDE.md</li><li>GEMINI.md</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan" data-cena="4"><div class="ctl"><span>Dónde aparece el nombre</span><button data-btn="" type="button">Pausar</button></div><div class="tf"><div data-at="1">enviar.py:12 → modelo</div><div data-at="2">resumo.sh:4 → modelo</div><div data-at="3">painel.js:88 → modelo</div><div class="g" data-at="4">config.yaml → modelo, una sola vez</div></div></div>
 <div class="jl-txt">
-<p class="num">Atadura 2</p>
+<p class="num">Dependencia 2</p>
 <h3>Nombre del modelo en varios archivos</h3>
 <p class="bom">El nombre del modelo aparece en varios programas.</p>
-<p>Cuando el modelo deja de estar disponible, tienes que buscar su nombre archivo por archivo. El kit te indica en qué archivos y líneas aparece. Lo ideal es que el nombre aparezca en un solo archivo.</p>
+<p>Cuando el modelo deja de estar disponible, tienes que buscar su nombre archivo por archivo. El kit te muestra los archivos y las líneas. Lo ideal es que el nombre aparezca en un solo archivo.</p>
 <p class="analogia">Qué hacer: guarda el nombre en un archivo de configuración y haz que los programas lo lean de ahí.</p>
 <ul class="chips"><li>archivo y línea</li><li>código, configuración e instrucciones</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan" data-cena="7"><div class="ctl"><span>Seis agentes en la carpeta</span><button data-btn="" type="button">Pausar</button></div><div class="ta"><span data-at="1">1</span><span data-at="2">2</span><span data-at="3">3</span><span data-at="4">4</span><span data-at="5">5</span><span data-at="6">6</span><p data-at="7">Más de 5: conviene revisarlos</p></div></div>
+<div class="scan" data-cena="7"><div class="ctl"><span>Seis agentes en la carpeta</span><button data-btn="" type="button">Pausar</button></div><div class="ta"><span data-at="1">1</span><span data-at="2">2</span><span data-at="3">3</span><span data-at="4">4</span><span data-at="5">5</span><span data-at="6">6</span><p data-at="7">Más de 5: conviene revisar</p></div></div>
 <div class="jl-txt">
-<p class="num">Atadura 3</p>
-<h3>Habilidades y agentes de más</h3>
-<p class="bom">Hay habilidades repetidas y agentes que hacen lo mismo.</p>
-<p>Dos habilidades con el mismo nombre pueden confundirte a ti y a la IA. Cada IA puede tener su propia copia. El kit solo avisa cuando los textos son distintos. Si hay más de cinco agentes, sugiere revisarlos. Elegimos cinco como referencia.</p>
-<p class="analogia">Qué hacer: compara las copias, elige cuál conservar y combina los agentes que hacen tareas parecidas.</p>
+<p class="num">Dependencia 3</p>
+<h3>Duplicados y excesos</h3>
+<p class="bom">Habilidades repetidas y agentes que hacen lo mismo.</p>
+<p>Dos habilidades con el mismo nombre pueden confundirte y confundir a la IA. Cada IA puede tener su propia copia. El kit solo avisa si los textos son distintos. Si hay más de cinco agentes, sugiere revisarlos. Cinco es una cifra de referencia.</p>
+<p class="analogia">Qué hacer: compara las copias, decide cuál conservar y combina los agentes que hacen tareas parecidas.</p>
 <ul class="chips"><li>nombre repetido</li><li>más de 5 agentes</li></ul>
 </div>
 </article>
 </div>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th></th><th>Reglas duplicadas</th><th>Nombre del modelo en varios archivos</th><th>Habilidades y agentes de más</th></tr></thead>
+<thead><tr><th></th><th>Reglas duplicadas</th><th>Nombre del modelo en varios archivos</th><th>Duplicados y excesos</th></tr></thead>
 <tbody>
-<tr><th>Qué busca el kit</th><td>la misma frase en 2 o más archivos</td><td>el modelo aparece en 2 o más archivos</td><td>habilidad repetida o con textos distintos, más de 5 agentes</td></tr>
-<tr><th>Qué pasa al cambiar de IA</th><td>la nueva IA lee una regla anterior</td><td>el programa se detiene o usa el modelo anterior</td><td>nadie sabe cuál usar</td></tr>
-<tr><th>Cómo arreglarlo</th><td>una regla, un archivo</td><td>un archivo de configuración</td><td>comparar las copias y combinar los agentes</td></tr>
+<tr><th>Qué busca el kit</th><td>la misma frase en 2 o más archivos</td><td>el mismo modelo en 2 o más archivos</td><td>habilidades repetidas o con textos distintos, más de 5 agentes</td></tr>
+<tr><th>Qué pasa al cambiar de IA</th><td>la nueva IA lee una regla desactualizada</td><td>el programa deja de funcionar o usa el modelo anterior</td><td>nadie sabe qué versión usar</td></tr>
+<tr><th>Cómo resolverlo</th><td>una regla en un solo archivo</td><td>un archivo de configuración</td><td>comparar y combinar</td></tr>
 </tbody>
 </table>
 </div>
@@ -489,15 +489,15 @@
 <h3>Necesitas</h3>
 <ul class="lista sim">
 <li><div><strong>Una computadora con Python 3.8 o una versión más reciente.</strong><span>Python es el lenguaje en el que se escribió el kit. En Linux suele venir instalado. En Mac y Windows quizá tengas que instalarlo. Tu IA puede hacerlo si le das permiso.</span></div></li>
-<li><div><strong>Claude Code o Codex para usar el kit más fácilmente.</strong><span>Son herramientas de IA que ejecutan programas en tu computadora y te piden permiso antes de hacerlo. El kit también funciona sin ellas.</span></div></li>
-<li><div><strong>No tienes que pagar nada.</strong><span>Puedes usarlo sin cuenta y sin conexión a internet. Se probó en Linux con Python 3 el 22 de diciembre de 2026.</span></div></li>
+<li><div><strong>Claude Code o Codex para hacerlo más fácil.</strong><span>Son herramientas de IA que ejecutan programas en tu computadora y antes te piden permiso. Pueden requerir una suscripción de pago. El programa también funciona sin ellas con los comandos del README.</span></div></li>
+<li><div><strong>El kit es gratis.</strong><span>El programa funciona sin cuenta y sin internet. Se probó en Linux con Python 3 el 22 de diciembre de 2026.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
 <h3>El kit no promete</h3>
 <ul class="lista">
-<li><div><strong>Corregir problemas por su cuenta.</strong><span>El kit señala los problemas. Tú haces los cambios con ayuda de tu IA.</span></div></li>
-<li><div><strong>Detectar todas las restricciones.</strong><span>Busca líneas idénticas de 20 letras o más. Si una misma regla está escrita con otras palabras, no la detecta. Tampoco revisa las skills guardadas fuera de la carpeta del proyecto.</span></div></li>
+<li><div><strong>Corregir problemas por su cuenta.</strong><span>El programa te indica qué encontró. Puedes hacer los cambios con ayuda de tu IA.</span></div></li>
+<li><div><strong>Detectar todas las restricciones.</strong><span>El programa compara líneas idénticas de 20 letras o más. Si la misma regla está escrita con otras palabras, se le pasa. Las habilidades guardadas fuera de la carpeta del proyecto también quedan fuera.</span></div></li>
 <li><div><strong>Decirte cuál IA es mejor.</strong><span>Para saberlo, prueba tus tareas con las dos.</span></div></li>
 </ul>
 </div>
@@ -542,13 +542,13 @@
 
 <section id="prova"><div class="wrap">
 <p class="kicker">Medido</p>
-<h2>Comprobado con pruebas y en carpetas reales</h2>
+<h2>Verificado con pruebas y carpetas reales</h2>
 <div class="numeros">
-<div class="numero"><b>15 de 15</b><span>pruebas automáticas superadas el 22 de diciembre de 2026, incluida la que comprueba que el kit no sobrescribe archivos.</span></div>
-<div class="numero"><b>4 proyectos</b><span>de INEMA revisados el 22 de diciembre de 2026. El kit detectó de 4 a 27 puntos en cada uno. Algunos eran simples registros de trabajos anteriores y pueden quedarse como están.</span></div>
+<div class="numero"><b>17 de 17</b><span>pruebas automatizadas superadas el 22 de diciembre de 2026. Una de ellas verifica que el kit no sobrescribe archivos.</span></div>
+<div class="numero"><b>4 proyectos</b><span>del INEMA revisados el 22 de diciembre de 2026. El kit encontró de 3 a 27 puntos en cada uno. Algunos eran registros de trabajos anteriores y se pueden dejar tal como están.</span></div>
 <div class="numero"><b>3 de 4</b><span>de esos proyectos no tenían el archivo AGENTS.md en la carpeta raíz. Nuestros proyectos también tenían cosas por corregir.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Las pruebas están en la carpeta tests del kit. Los cuatro proyectos revisados fueron explicavideos, r7ex, rtex y yt-pubx.</p>
+<p class="sub" style="font-size:.93rem">Las pruebas están en la carpeta tests del kit. Los cuatro proyectos revisados fueron explicavideos, r7ex, rtex e yt-pubx.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">

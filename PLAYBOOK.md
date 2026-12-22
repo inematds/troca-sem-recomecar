@@ -22,7 +22,7 @@ pasta do projeto → leitura dos arquivos → 6 conferências → lista com arqu
 | `README.md` | apresentação e comandos |
 | `PLAYBOOK.md` | este manual |
 | `troca.py` | o programa |
-| `tests/test_troca.py` | 15 testes |
+| `tests/test_troca.py` | 17 testes |
 
 ## Passo 1: Criar a pasta
 
@@ -43,7 +43,7 @@ Quem faz: 🤖 Claude Code ou Codex
 Cole este pedido:
 
 ```
-Crie troca.py, em Python puro, sem biblioteca externa. Ele recebe uma pasta e só lê. Avise quando: faltar AGENTS.md na raiz; a mesma linha de 20 letras ou mais, fora título, estiver em dois arquivos entre AGENTS.md, CLAUDE.md e GEMINI.md; o nome de um modelo aparecer em dois ou mais arquivos de código, configuração (inclusive .json e .env) ou instrução; duas skills tiverem o mesmo nome na mesma ferramenta, ou textos diferentes em ferramentas diferentes; houver mais de 5 agentes; um arquivo de instrução passar de 200 linhas. Mostre arquivo, linha e motivo, e nunca o resto do conteúdo de um .env. Ofereça --json e --plano, e recuse gravar por cima de arquivo existente.
+Crie troca.py, em Python puro, sem biblioteca externa. Ele recebe uma pasta e só lê. Avise quando: faltar AGENTS.md na raiz; a mesma linha de 20 letras ou mais, fora título, estiver em dois arquivos entre AGENTS.md, CLAUDE.md e GEMINI.md; o mesmo nome de modelo aparecer em dois ou mais arquivos de código, configuração (inclusive .json e .env) ou instrução; duas skills tiverem o mesmo nome na mesma ferramenta, ou textos diferentes em ferramentas diferentes; houver mais de 5 agentes; um arquivo de instrução passar de 200 linhas. Mostre arquivo, linha e motivo, e nunca o resto do conteúdo de um .env. Ofereça --json e --plano, e recuse gravar por cima de arquivo existente.
 ```
 
 A versão pronta está em [`troca.py`](troca.py). Compare com a sua.
@@ -54,7 +54,7 @@ Conferência: `python3 troca.py --help` → mostra a ajuda do programa.
 
 Quem faz: 🤖 Claude Code ou Codex
 
-Copie [`tests/test_troca.py`](tests/test_troca.py) do repositório para a pasta `tests`. São 15 testes. Se o seu programa usa outros nomes de função, peça à IA para ajustar o programa, não os testes.
+Copie [`tests/test_troca.py`](tests/test_troca.py) do repositório para a pasta `tests`. São 17 testes. Se o seu programa usa outros nomes de função, peça à IA para ajustar o programa, não os testes.
 
 Conferência: `python3 -m unittest discover -s tests` → termina em `OK`.
 

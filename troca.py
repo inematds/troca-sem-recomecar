@@ -66,7 +66,7 @@ def examinar(raiz):
         if p.suffix.lower() in CODIGO or e_env(p) or p.name in INSTRUCOES:
             vistos = [(i, m) for i, l in enumerate(t.splitlines(), 1) for m in MODELO.findall(l)]
             if vistos:
-                modelos.append((rel(p), sorted({i for i, _ in vistos}), sorted({m for _, m in vistos})))
+                modelos.append((rel(p), vistos))
     if not any(p == raiz / "AGENTS.md" for p in instr):
         achados.append(("sem-agents", ".", "falta o AGENTS.md na raiz, o arquivo de instruções que várias ferramentas leem"))
     for l, onde in sorted(linhas_em.items()):
@@ -75,16 +75,24 @@ def examinar(raiz):
     for n, onde in sorted(skills.items()):
         if len(onde) < 2:
             continue
-        nomes, casas, textos = zip(*onde)
-        if len(set(casas)) == len(casas):  # uma cópia por ferramenta: só é problema se divergirem
-            if len(set(textos)) > 1:
-                achados.append(("skill-diferente", ", ".join(nomes), f"a skill “{n}” está em {len(onde)} ferramentas, com textos diferentes"))
-        else:
-            achados.append(("skill-repetida", ", ".join(nomes), f"{len(onde)} skills com o nome “{n}”"))
+        casas = defaultdict(list)
+        for nome, casa, texto in onde:
+            casas[casa].append((nome, texto))
+        for casa, copias in sorted(casas.items()):  # repetida é dentro da mesma ferramenta; cada uma pode ter a sua
+            if len(copias) > 1:
+                achados.append(("skill-repetida", ", ".join(c[0] for c in copias), f"{len(copias)} skills com o nome “{n}”" + (f" em {casa}" if casa else "")))
+        if len(casas) > 1 and not set.intersection(*({x for _, x in c} for c in casas.values())):
+            achados.append(("skill-diferente", ", ".join(o[0] for o in onde), f"a skill “{n}” está em {len(casas)} ferramentas, com textos diferentes"))
     if len(agentes) > MAX_AGENTES:
         achados.append(("agentes-demais", ".", f"{len(agentes)} agentes; veja quais fazem o mesmo trabalho"))
-    if len(modelos) > 1:  # um arquivo só já é o lugar único que se quer
-        for arq, ls, ms in modelos:
+    conta = defaultdict(int)
+    for _, vistos in modelos:
+        for m in {m for _, m in vistos}:
+            conta[m] += 1
+    for arq, vistos in modelos:  # só o MESMO nome em dois arquivos ou mais; um lugar só é o que se quer
+        rep = [(i, m) for i, m in vistos if conta[m] > 1]
+        if rep:
+            ls, ms = sorted({i for i, _ in rep}), sorted({m for _, m in rep})
             achados.append(("modelo-fixo", f"{arq}:{ls[0]}", f"{', '.join(ms)} ({'linha' if len(ls) == 1 else 'linhas'} {', '.join(map(str, ls[:8]))}{'…' if len(ls) > 8 else ''})"))
     return {"pasta": raiz.name, "instrucoes": len(instr), "skills": sum(map(len, skills.values())),
             "agentes": len(agentes), "achados": [dict(tipo=a, onde=b, motivo=c) for a, b, c in achados]}
@@ -94,7 +102,7 @@ ACOES = {
     "sem-agents": "Crie um AGENTS.md na raiz com as regras que valem para qualquer IA.",
     "regra-repetida": "Deixe a regra só no AGENTS.md e, nos outros, aponte para ele.",
     "modelo-fixo": "Leve o nome do modelo para um arquivo de configuração só.",
-    "skill-repetida": "Compare as cópias e fique com uma.",
+    "skill-repetida": "Compare as cópias da mesma ferramenta e fique com uma em cada.",
     "skill-diferente": "Cada IA tem a sua cópia, mas elas não batem. Decida qual texto vale e iguale as duas.",
     "agentes-demais": "Junte os agentes que fazem o mesmo trabalho.",
     "instrucao-longa": "Separe o que é regra do que é documentação.",
