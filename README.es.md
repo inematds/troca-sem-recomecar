@@ -25,6 +25,24 @@ Lee el repositorio https://github.com/inematds/troca-sem-recomecar (el README y 
 **¿Solo quieres entender cómo funciona, sin instalar nada?** Lee la [guía](https://inematds.github.io/troca-sem-recomecar/guia/es/).
 **¿Dónde puedes descargarlo?** No hay instalador. El repositorio está en https://github.com/inematds/troca-sem-recomecar.
 
+## Qué incluye el kit
+
+Este kit te ayuda a encontrar qué ata tu carpeta de trabajo a una sola IA y a saber qué corregir antes de cambiar de modelo, sin empezar de cero. Para eso, recibes lo siguiente:
+
+**Qué revisa el programa**
+
+- **[Reglas duplicadas](troca.py)**: muestra la misma regla copiada en varios archivos de instrucciones y avisa si falta el archivo común a varias IA.
+- **[Nombre del modelo disperso](troca.py)**: señala archivos y líneas cuando el mismo nombre de modelo Claude, GPT o Gemini aparece en dos archivos o más.
+- **[Habilidades repetidas](troca.py)**: encuentra habilidades (recetas listas para una tarea) con el mismo nombre en la misma herramienta, o con textos distintos entre herramientas.
+- **[Exceso de agentes e instrucciones](troca.py)**: avisa cuando hay más de 5 agentes (ayudantes de la IA) o un archivo de instrucciones con más de 200 líneas.
+- **[Lista de lo que hay que corregir](troca.py)**: agrupa los avisos por tipo, con ubicación, motivo y sugerencia; la muestra en pantalla y, si lo pides, la guarda en un archivo nuevo.
+
+**Qué incluye**
+
+- **[Pedido listo para tu IA](README.es.md)**: le indica a la IA que explique el kit, ejecute la revisión con tu visto bueno y espere tu aprobación antes de editar.
+- **[Playbook](PLAYBOOK.es.md)**: enseña a armar el programa desde cero, con un pedido listo para la IA y una comprobación en cada paso.
+- **[17 pruebas](tests/test_troca.py)**: comprueban que el programa encuentre cada obstáculo, ignore lo que está bien y no sobrescriba ningún archivo tuyo.
+
 ---
 
 ## Instalación técnica

@@ -25,6 +25,24 @@ Read the repository at https://github.com/inematds/troca-sem-recomecar, includin
 **Just want to see how it works without installing it?** Read the [guide](https://inematds.github.io/troca-sem-recomecar/guia/en/).
 **Where can you download it?** You can get it directly from the repository at https://github.com/inematds/troca-sem-recomecar. There’s no installer.
 
+## What’s in the kit
+
+This kit helps you find what ties your AI workspace to a single AI and know what to fix before you switch models, without starting over. Here’s what you get:
+
+**What the program checks**
+
+- **[Scattered rules](troca.py)**: shows the same rule copied into several instructions files and tells you if the file shared by several AI tools is missing.
+- **[Scattered model names](troca.py)**: lists files and line numbers when the same Claude, GPT, or Gemini model name appears in two or more files.
+- **[Duplicate skills](troca.py)**: finds skills (how-tos for specific tasks) with the same name in the same tool, or with different text across tools.
+- **[Too many agents and instructions](troca.py)**: flags when there are more than 5 agents (AI helpers) or an instructions file longer than 200 lines.
+- **[Fix list](troca.py)**: groups the findings by type, with location, reason, and suggested fix; shows them on screen and, if you ask, saves them to a new file.
+
+**What's included**
+
+- **[Ready-made prompt for your AI](README.en.md)**: guides the AI to explain the kit, run the scan with your OK, and wait for your approval before editing.
+- **[Playbook](PLAYBOOK.en.md)**: teaches you to build the program from scratch, with a ready-made prompt for the AI and a check at every step.
+- **[17 tests](tests/test_troca.py)**: check that the program finds each barrier, ignores what is already right, and never overwrites one of your files.
+
 ---
 
 ## Technical setup
