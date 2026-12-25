@@ -25,6 +25,13 @@ Read the repository at https://github.com/inematds/troca-sem-recomecar, includin
 **Just want to see how it works without installing it?** Read the [guide](https://inematds.github.io/troca-sem-recomecar/guia/en/).
 **Where can you download it?** You can get it directly from the repository at https://github.com/inematds/troca-sem-recomecar. There’s no installer.
 
+## How much it costs
+
+The guide, the kit, and the program are free, with no usage fees. The program runs on your computer, with no account and no AI. If you want help from Claude Code or Codex to organize the folder, that counts toward the limit of the plan you already have. Check the price on the official website.
+
+- **🧠 AI:** Explains the kit, runs the scan with your OK, and helps fix one item at a time. Uses your plan's limit in Claude Code or Codex.
+- **⚙️ Software, no AI:** The troca.py script reads the folder and builds the list of what to fix. It only needs Python 3.8 or later. The 17 tests also run on your computer, with no AI.
+
 ## What’s in the kit
 
 This kit helps you find what ties your AI workspace to a single AI and know what to fix before you switch models, without starting over. Here’s what you get:

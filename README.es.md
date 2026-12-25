@@ -25,6 +25,13 @@ Lee el repositorio https://github.com/inematds/troca-sem-recomecar (el README y 
 **¿Solo quieres entender cómo funciona, sin instalar nada?** Lee la [guía](https://inematds.github.io/troca-sem-recomecar/guia/es/).
 **¿Dónde puedes descargarlo?** No hay instalador. El repositorio está en https://github.com/inematds/troca-sem-recomecar.
 
+## Cuánto cuesta
+
+La guía, el kit y el programa son gratuitos, sin cobro por uso. El programa funciona en tu computadora, sin cuenta y sin IA. Si quieres ayuda de Claude Code o de Codex para organizar la carpeta, cuenta el límite del plan que ya tienes. Consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Explica el kit, ejecuta la lectura con tu permiso y te ayuda a organizar un elemento a la vez. Gasta el límite de tu plan en Claude Code o en Codex.
+- **⚙️ Programa, sin IA:** El troca.py lee la carpeta y arma la lista de lo que hay que organizar. Solo necesita Python 3.8 o una versión más reciente. Las 17 pruebas también se ejecutan en la computadora, sin IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a encontrar qué ata tu carpeta de trabajo a una sola IA y a saber qué corregir antes de cambiar de modelo, sin empezar de cero. Para eso, recibes lo siguiente:

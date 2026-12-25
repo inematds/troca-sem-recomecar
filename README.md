@@ -25,6 +25,13 @@ Leia o repositório https://github.com/inematds/troca-sem-recomecar (o README e 
 **Quer só entender, sem instalar?** Leia o [guia](https://inematds.github.io/troca-sem-recomecar/guia/).
 **Onde baixar?** Não há instalador. O repositório é https://github.com/inematds/troca-sem-recomecar.
 
+## Quanto custa
+
+O guia, o kit e o programa são gratuitos, sem cobrança por uso. O programa roda no seu computador, sem conta e sem IA. Se quiser ajuda do Claude Code ou do Codex para arrumar a pasta, conta o limite do plano que você já tem. Confira o preço no site oficial.
+
+- **🧠 IA:** Explica o kit, roda a leitura com o seu sim e ajuda a arrumar um item por vez. Gasta o limite do seu plano no Claude Code ou no Codex.
+- **⚙️ Programa, sem IA:** O troca.py lê a pasta e monta a lista do que arrumar. Só precisa de Python 3.8 ou mais novo. Os 17 testes também rodam no computador, sem IA.
+
 ## O que vem no kit
 
 Este kit serve para você achar o que prende a sua pasta de trabalho a uma IA só e saber o que arrumar antes de trocar de modelo, sem recomeçar do zero. Para isso, você recebe:
